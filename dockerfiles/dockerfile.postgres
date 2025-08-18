@@ -1,0 +1,11 @@
+FROM postgres:latest
+
+# Set environment variables for PostgreSQL
+ENV POSTGRES_DB=Rag_chat_db
+ENV POSTGRES_USER=AI_Team_1
+ENV POSTGRES_PASSWORD=passwordpassword20202020
+# Expose PostgreSQL port
+EXPOSE 5432
+
+# Default command to run PostgreSQL
+CMD ["postgres"]

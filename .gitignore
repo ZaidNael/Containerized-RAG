@@ -1,0 +1,27 @@
+#  Git ignore file for Terraform 
+#  ignore local configuration files
+.terraform/*
+# ignore all state files because they are changing frequently
+*.tfstate
+*.tfstate.*
+# ignore all .tfvars files (sensitive information)
+*.tfvars
+.terraform.lock.hcl
+# ignore crash logs
+crash.log
+# ignore github actions temporarily
+.github/*
+certbot/conf/
+certbot/www/
+
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+*.pywz
+*.pyc~
+/router/default.conf
+/python/*
+/html/*
+/database/*
