@@ -129,7 +129,7 @@ services:
         ipv6_address: fd11::33
     environment:
       - CHROMA_PERSIST_DIRECTORY=/data/chroma  # Optional for persistent storage
-      - DATABASE_URL=postgresql://AI_Team_1:En_26_ra_93#@Bir_53!mass+=3@192.168.1.20:5432/Rag_chat_db
+      - DATABASE_URL=postgresql://:@192.168.1.20:5432/Rag_chat_db
     volumes:
       - ../database/chroma:/data  # Volume for Chroma data persistence
     dns:
@@ -143,9 +143,9 @@ services:
     container_name: postgres_db
     hostname: postgres_db
     environment:
-      POSTGRES_DB: Rag_chat_db
-      POSTGRES_USER: AI_Team_1
-      POSTGRES_PASSWORD: passwordpassword20202020
+      POSTGRES_DB: 
+      POSTGRES_USER: 
+      POSTGRES_PASSWORD: 
     volumes:
       - ../database/postgres:/var/lib/postgresql/data2
       - ../database/postgres/database.sql:/docker-entrypoint-initdb.d/database.sql
@@ -244,7 +244,7 @@ volumes:
   #     - HTMLPATH=/html
   #     - CHROMA_URL=http://chroma_db:8000
   #     - OLLAMA_URL=http://ollama_server:11434
-  #     - POSTGRES_URL=postgresql://AI_Team_1:En_26_ra_93#@Bir_53!mass+=3@192.168.1.20:5432/Rag_chat_db
+  #     
   #   #   - NVIDIA_VISIBLE_DEVICES=all
   #   # runtime: nvidia
   #   dns:
