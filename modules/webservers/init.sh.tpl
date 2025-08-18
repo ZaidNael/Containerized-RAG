@@ -80,7 +80,7 @@ sudo chown -R ubuntu:ubuntu /mnt/data
 # -------------------------
 
 # Format: git@github.com:<username>/<repo>.git
-sudo -u ubuntu git clone git@github.com:EnvisionSAI/AMACC-Chatbot.git /mnt/data/AMACC-Chatbot || true
+sudo -u ubuntu git clone git@github.com:ZaidNael/Containerized-RAG-Chat-bot.git /mnt/data/RAG || true
 
 # -------------------------
 # CREATE WEBHOOK SCRIPT
@@ -92,7 +92,7 @@ mkdir -p /home/ubuntu/webhooks
 cat <<EOFWEBHOOK >/home/ubuntu/webhooks/hook.sh
 #!/bin/bash
 echo "Webhook triggered at $(date)" >> /home/ubuntu/webhooks/hook.log
-cd /mnt/data/AMACC-Chatbot || exit 1
+cd /mnt/data/RAG || exit 1
 /usr/bin/git stash >> /tmp/webhook.log 2>&1
 /usr/bin/git pull >> /tmp/webhook.log 2>&1
 /usr/bin/docker compose -f dockerfiles/docker-compose.yaml down >> /tmp/webhook.log 2>&1
@@ -111,7 +111,7 @@ cat <<EOFWEBJSON >/home/ubuntu/webhooks/hook.json
   {
     "id": "auto-redeploy",
     "execute-command": "/home/ubuntu/webhooks/hook.sh",
-    "command-working-directory": "/mnt/data/AMACC-Chatbot",
+    "command-working-directory": "/mnt/data/RAG",
     "trigger-rule": {
       "match": {
         "type": "payload-hash-sha256",
@@ -150,8 +150,8 @@ EOFWEBHOOKSERVICE
 # SSL FOLDER SETUP (if NGINX uses SSL in your repo)
 # -------------------------
 
-#mkdir -p /mnt/data/AMACC-Chatbot/nginx/ssl-custom
-#chown -R ubuntu:ubuntu /mnt/data/AMACC-Chatbot/nginx/ssl-custom
+#mkdir -p /mnt/data/RAG/nginx/ssl-custom
+#chown -R ubuntu:ubuntu /mnt/data/RAG/nginx/ssl-custom
 
 # -------------------------
 # FINALIZE AND RUN SERVICES
@@ -166,6 +166,6 @@ systemctl enable webhook
 systemctl start webhook
 
 # Initial container launch
-cd /mnt/data/AMACC-Chatbot
+cd /mnt/data/RAG
 chmod -R 755 ./certbot
 docker compose -f dockerfiles/docker-compose.yaml up -d --build
